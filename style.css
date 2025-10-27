@@ -1,0 +1,40 @@
+
+:root{
+  --primary:#4f46e5;
+  --muted:#666;
+  --bg:#f3f4f6;
+  --card:#ffffff;
+  --accent-1:#34d399;
+  --accent-2:#a78bfa;
+  --accent-3:#fb923c;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#111}
+.container{max-width:1000px;margin:18px auto;padding:12px}
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 8px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;border-radius:8px}
+.header .user{font-size:14px;color:var(--muted)}
+.panel{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{padding:18px;border-radius:12px;color:#fff;min-height:90px;position:relative;overflow:hidden}
+.card .title{font-size:13px;opacity:0.9}
+.card .value{font-size:20px;font-weight:700;margin-top:8px}
+.card.green{background:linear-gradient(135deg,var(--accent-1),#10b981)}
+.card.purple{background:linear-gradient(135deg,var(--accent-2),#7c3aed)}
+.card.orange{background:linear-gradient(135deg,var(--accent-3),#fb923c)}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:12px;margin-top:12px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.tab-header{display:flex;gap:8px;margin-bottom:12px}
+.tab{padding:10px 14px;border-radius:8px;background:#fff;border:1px solid #eee;cursor:pointer}
+.tab.active{border-color:var(--primary);box-shadow:0 4px 12px rgba(79,70,229,0.12)}
+.form-row{display:flex;gap:8px;margin-bottom:8px}
+.form-row input, .form-row select{flex:1;padding:8px;border:1px solid #e6e6e6;border-radius:8px}
+.btn{background:var(--primary);color:white;padding:8px 12px;border:none;border-radius:8px;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:10px;border-bottom:1px solid #f0f0f0;text-align:left}
+.actions button{background:transparent;border:none;color:var(--primary);cursor:pointer}
+.footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:6px 8px;border-radius:8px;background:#fff;color:var(--muted);border:1px solid #eee}
+.notice{padding:10px;background:#fff;border-radius:8px;border:1px dashed #eee;color:var(--muted)}

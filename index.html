@@ -1,0 +1,138 @@
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AppGestao Offline</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.svg">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <img src="icon-192.svg" alt="logo">
+        <div>
+          <strong>AppGestao</strong>
+          <div class="small">Gestão de vendas e estoque (Offline)</div>
+        </div>
+      </div>
+      <div class="user">
+        <span id="user-name"></span>
+        <button id="logout-btn" class="btn" style="display:none">Sair</button>
+      </div>
+    </div>
+
+    <!-- AUTH PANEL -->
+    <div id="auth-panel" class="panel">
+      <h3 id="auth-title">Entrar</h3>
+      <form id="auth-form">
+        <input type="hidden" id="auth-mode" value="login">
+        <div id="name-row" style="display:none" class="form-row"><input id="auth-name" placeholder="Nome da loja"></div>
+        <div class="form-row"><input id="auth-email" placeholder="Email" type="email" required></div>
+        <div class="form-row"><input id="auth-pass" placeholder="Senha" type="password" required></div>
+        <div class="form-row"><button id="auth-submit" class="btn">Entrar</button></div>
+      </form>
+      <div style="margin-top:8px">
+        <button id="auth-switch" class="tab">Ainda não tem conta? Cadastre-se</button>
+        <button id="mode-toggle" style="display:none"></button>
+      </div>
+    </div>
+
+    <!-- APP PANEL -->
+    <div id="app-panel" style="display:none">
+      <div class="cards">
+        <div class="card green"><div class="title">LUCRO TOTAL</div><div class="value" id="card-profit">0.00</div></div>
+        <div class="card purple"><div class="title">VENDAS TOTAL</div><div class="value" id="card-revenue">0.00</div></div>
+        <div class="card orange"><div class="title">STOCK ATUAL</div><div class="value" id="card-stock">0</div></div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="panel">
+            <div class="tab-header">
+              <button class="tab active" data-target="screen-products">Produtos</button>
+              <button class="tab" data-target="screen-sales">Vendas</button>
+              <button class="tab" data-target="screen-reports">Relatórios</button>
+            </div>
+
+            <!-- Screen: Products -->
+            <div id="screen-products" class="screen">
+              <h3>Gestão de Produtos</h3>
+              <div class="notice" id="total-products">0 produtos cadastrados</div>
+              <table class="table" style="margin-top:10px">
+                <thead><tr><th>Produto</th><th>Custo</th><th>Venda</th><th>Qtd</th><th></th></tr></thead>
+                <tbody id="products-tbody"></tbody>
+              </table>
+
+              <hr style="margin:12px 0">
+
+              <h4>Adicionar Produto</h4>
+              <form id="product-form">
+                <div class="form-row"><input id="p-name" placeholder="Nome do produto" required></div>
+                <div class="form-row"><input id="p-cost" placeholder="Preço de custo (Kz)" type="number" step="0.01" required></div>
+                <div class="form-row"><input id="p-price" placeholder="Preço de venda (Kz)" type="number" step="0.01" required></div>
+                <div class="form-row"><input id="p-qty" placeholder="Quantidade inicial" type="number" required></div>
+                <div class="form-row"><button class="btn" type="submit">Salvar produto</button></div>
+              </form>
+            </div>
+
+            <!-- Screen: Sales -->
+            <div id="screen-sales" class="screen" style="display:none">
+              <h3>Registrar Venda</h3>
+              <div class="notice small">Selecione produto e quantidade. O estoque será reduzido automaticamente.</div>
+              <form id="sale-form" style="margin-top:8px">
+                <div class="form-row">
+                  <select id="sale-product" required><option value="">Selecione...</option></select>
+                </div>
+                <div class="form-row"><input id="sale-qty" placeholder="Quantidade" type="number" required></div>
+                <div class="form-row"><button class="btn" type="submit">Registrar venda</button></div>
+              </form>
+
+              <hr style="margin:12px 0">
+              <h4>Histórico de Vendas</h4>
+              <div class="small" id="sales-count">0 vendas</div>
+              <div class="small" id="sales-revenue">0.00</div>
+              <table class="table" style="margin-top:8px">
+                <thead><tr><th>Data</th><th>Produto</th><th>Qtd</th><th>Preço</th><th>Total</th></tr></thead>
+                <tbody id="sales-tbody"></tbody>
+              </table>
+            </div>
+
+            <!-- Screen: Reports -->
+            <div id="screen-reports" class="screen" style="display:none">
+              <h3>Relatórios</h3>
+              <div class="form-row"><button id="export-btn" class="btn">Exportar backup (JSON)</button></div>
+              <div class="form-row"><input id="import-file" type="file" accept=".json"></div>
+              <div style="margin-top:12px">
+                <div class="small">Relatórios simples: vendas totais, produtos mais vendidos e saldo.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h4>Resumo rápido</h4>
+            <div><strong>Produtos cadastrados:</strong> <span id="total-products">0 produtos</span></div>
+            <div style="margin-top:8px"><strong>Capital investido:</strong> <span id="card-capital">0.00</span></div>
+            <div style="margin-top:8px"><strong>Receita:</strong> <span id="card-revenue-side">0.00</span></div>
+            <hr style="margin:10px 0">
+            <div class="small">Backup e restauração de dados</div>
+            <div style="margin-top:8px"><button id="export-btn-side" class="btn">Exportar</button></div>
+            <div style="margin-top:8px"><input id="import-file-side" type="file" accept=".json"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">AppGestao Offline v1.0 — Desenvolvido por João Tandala</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
